@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "previous_engine": "ddff183998218578346a9ca5f777a3e3bccb67673a185b35506039d11fe47343",
+  "current_engine": "e387a444276b3d5933d788dbcc5ef5ddd11d72c7d8f2ea3d0ff6da808a4d11f9",
+  "reason": "Exact engine revision; only schedule_strength and explicit new selective RAPM change behavior. All 15 other routine jobs keep baseline identity."
+}

@@ -1,0 +1,2 @@
+analytics/*.py text eol=lf
+analytics/materialization/*.py text eol=lf

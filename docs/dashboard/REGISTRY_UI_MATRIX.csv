@@ -1,0 +1,134 @@
+job,scope,strategy,output,diagnostic,proposed_destination,access_contract,planned_stage
+teams_box,competition,batch,team_game_stats,false,Competition/Teams > Traditional; Game > Box score,AccessSession.query,5.4-5.7
+teams_box,competition,batch,team_competition_stats,false,Competition/Teams > Traditional; Game > Box score,AccessSession.query,5.4-5.7
+teams_box,competition,batch,team_period_stats,false,Competition/Teams > Traditional; Game > Box score,AccessSession.query,5.4-5.7
+teams_box,competition,batch,team_analytics_quality,true,Data Center > Quality; Competition/Teams > Traditional; Game > Box score,AccessSession.query (diagnostics=True),5.4-5.7
+players_box,competition,batch,player_game_stats,false,Competition/Players > Traditional; Game > Box score,AccessSession.query,5.4-5.7
+players_box,competition,batch,player_competition_stats,false,Competition/Players > Traditional; Game > Box score,AccessSession.query,5.4-5.7
+players_box,competition,batch,player_analytics_quality,true,Data Center > Quality; Competition/Players > Traditional; Game > Box score,AccessSession.query (diagnostics=True),5.4-5.7
+opponents_box,competition,batch,opponent_player_game_stats,false,Team > Opponents (box-only),AccessSession.query,5.5
+opponents_box,competition,batch,opponent_player_competition_stats,false,Team > Opponents (box-only),AccessSession.query,5.5
+opponents_box,competition,batch,opponent_position_game_stats,false,Team > Opponents (box-only),AccessSession.query,5.5
+opponents_box,competition,batch,opponent_position_competition_stats,false,Team > Opponents (box-only),AccessSession.query,5.5
+opponents_box,competition,batch,lineup_shooting_game_stats,false,"Team > Opponents (box-only; show availability, never infer event coverage)",AccessSession.query,5.5
+opponents_box,competition,batch,lineup_shooting_competition_stats,false,"Team > Opponents (box-only; show availability, never infer event coverage)",AccessSession.query,5.5
+opponents_box,competition,batch,lineup_shooting_period_stats,false,"Team > Opponents (box-only; show availability, never infer event coverage)",AccessSession.query,5.5
+opponents_box,competition,batch,onoff_shooting_game_stats,false,"Team > Opponents (box-only; show availability, never infer event coverage)",AccessSession.query,5.5
+opponents_box,competition,batch,onoff_shooting_competition_stats,false,"Team > Opponents (box-only; show availability, never infer event coverage)",AccessSession.query,5.5
+opponents_box,competition,batch,onoff_shooting_period_stats,false,"Team > Opponents (box-only; show availability, never infer event coverage)",AccessSession.query,5.5
+opponents_box,competition,batch,tactical_shooting_game_stats,false,"Team > Opponents (box-only; show availability, never infer event coverage)",AccessSession.query,5.5
+opponents_box,competition,batch,tactical_shooting_competition_stats,false,"Team > Opponents (box-only; show availability, never infer event coverage)",AccessSession.query,5.5
+opponents_box,competition,batch,tactical_shooting_period_stats,false,"Team > Opponents (box-only; show availability, never infer event coverage)",AccessSession.query,5.5
+opponents_box,competition,batch,opponent_coexistence_game_stats,false,"Team > Opponents (box-only; show availability, never infer event coverage)",AccessSession.query,5.5
+opponents_box,competition,batch,opponent_coexistence_competition_stats,false,"Team > Opponents (box-only; show availability, never infer event coverage)",AccessSession.query,5.5
+opponents_box,competition,batch,opponent_position_onoff_game_stats,false,"Team > Opponents (box-only; show availability, never infer event coverage)",AccessSession.query,5.5
+opponents_box,competition,batch,opponent_position_onoff_competition_stats,false,"Team > Opponents (box-only; show availability, never infer event coverage)",AccessSession.query,5.5
+opponents_box,competition,batch,opponent_analytics_quality,true,Data Center > Quality; Team > Opponents (box-only),AccessSession.query (diagnostics=True),5.5
+teams,competition,batch,team_game_stats,false,Competition/Team > Advanced; Game > Team comparison,AccessSession.query,5.4-5.7
+teams,competition,batch,team_competition_stats,false,Competition/Team > Advanced; Game > Team comparison,AccessSession.query,5.4-5.7
+teams,competition,batch,team_period_stats,false,Competition/Team > Advanced; Game > Team comparison,AccessSession.query,5.4-5.7
+teams,competition,batch,team_analytics_quality,true,Data Center > Quality; Competition/Team > Advanced; Game > Team comparison,AccessSession.query (diagnostics=True),5.4-5.7
+players,competition,batch,player_game_stats,false,Competition/Player > Advanced; Game > Player stats,AccessSession.query,5.4-5.7
+players,competition,batch,player_competition_stats,false,Competition/Player > Advanced; Game > Player stats,AccessSession.query,5.4-5.7
+players,competition,batch,player_analytics_quality,true,Data Center > Quality; Competition/Player > Advanced; Game > Player stats,AccessSession.query (diagnostics=True),5.4-5.7
+lineups,competition,batch,lineup_game_stats,false,Team > Lineups; Game > Lineups,AccessSession.query,5.8
+lineups,competition,batch,lineup_competition_stats,false,Team > Lineups; Game > Lineups,AccessSession.query,5.8
+lineups,competition,batch,lineup_period_stats,false,Team > Lineups; Game > Lineups,AccessSession.query,5.8
+lineups,competition,batch,lineup_matchup_game_stats,false,Team/Game > Lineup matchups,AccessSession.query,5.8
+lineups,competition,batch,lineup_matchup_competition_stats,false,Team/Game > Lineup matchups,AccessSession.query,5.8
+lineups,competition,batch,lineup_analytics_quality,true,Data Center > Quality; Team > Lineups; Game > Lineups,AccessSession.query (diagnostics=True),5.8
+onoff,competition,batch,onoff_game_stats,false,Team/Player > On/Off,AccessSession.query,5.8
+onoff,competition,batch,onoff_competition_stats,false,Team/Player > On/Off,AccessSession.query,5.8
+onoff,competition,batch,onoff_period_stats,false,Team/Player > On/Off,AccessSession.query,5.8
+onoff,competition,batch,onoff_analytics_quality,true,Data Center > Quality; Team/Player > On/Off,AccessSession.query (diagnostics=True),5.8
+opponents,competition,batch,opponent_player_game_stats,false,Team > Opponents & tactical splits,AccessSession.query,5.8
+opponents,competition,batch,opponent_player_competition_stats,false,Team > Opponents & tactical splits,AccessSession.query,5.8
+opponents,competition,batch,opponent_position_game_stats,false,Team > Opponents & tactical splits,AccessSession.query,5.8
+opponents,competition,batch,opponent_position_competition_stats,false,Team > Opponents & tactical splits,AccessSession.query,5.8
+opponents,competition,batch,lineup_shooting_game_stats,false,Team > Opponents & tactical splits,AccessSession.query,5.8
+opponents,competition,batch,lineup_shooting_competition_stats,false,Team > Opponents & tactical splits,AccessSession.query,5.8
+opponents,competition,batch,lineup_shooting_period_stats,false,Team > Opponents & tactical splits,AccessSession.query,5.8
+opponents,competition,batch,onoff_shooting_game_stats,false,Team > Opponents & tactical splits,AccessSession.query,5.8
+opponents,competition,batch,onoff_shooting_competition_stats,false,Team > Opponents & tactical splits,AccessSession.query,5.8
+opponents,competition,batch,onoff_shooting_period_stats,false,Team > Opponents & tactical splits,AccessSession.query,5.8
+opponents,competition,batch,tactical_shooting_game_stats,false,Team > Opponents & tactical splits,AccessSession.query,5.8
+opponents,competition,batch,tactical_shooting_competition_stats,false,Team > Opponents & tactical splits,AccessSession.query,5.8
+opponents,competition,batch,tactical_shooting_period_stats,false,Team > Opponents & tactical splits,AccessSession.query,5.8
+opponents,competition,batch,opponent_coexistence_game_stats,false,Team > Opponents & tactical splits,AccessSession.query,5.8
+opponents,competition,batch,opponent_coexistence_competition_stats,false,Team > Opponents & tactical splits,AccessSession.query,5.8
+opponents,competition,batch,opponent_position_onoff_game_stats,false,Team > Opponents & tactical splits,AccessSession.query,5.8
+opponents,competition,batch,opponent_position_onoff_competition_stats,false,Team > Opponents & tactical splits,AccessSession.query,5.8
+opponents,competition,batch,opponent_analytics_quality,true,Data Center > Quality; Team > Opponents & tactical splits,AccessSession.query (diagnostics=True),5.8
+rotation,competition,batch,rotation_game_stats,false,Team/Player/Game > Rotation & Clutch,AccessSession.query,5.8
+rotation,competition,batch,rotation_competition_stats,false,Team/Player/Game > Rotation & Clutch,AccessSession.query,5.8
+rotation,competition,batch,rotation_spells,false,Team/Player/Game > Rotation & Clutch,AccessSession.query,5.8
+rotation,competition,batch,rotation_open_close_game,false,Team/Player/Game > Rotation & Clutch,AccessSession.query,5.8
+rotation,competition,batch,rotation_open_close_competition,false,Team/Player/Game > Rotation & Clutch,AccessSession.query,5.8
+rotation,competition,batch,clutch_period_stats,false,Team/Player/Game > Clutch,AccessSession.query,5.8
+rotation,competition,batch,clutch_game_stats,false,Team/Player/Game > Clutch,AccessSession.query,5.8
+rotation,competition,batch,clutch_competition_stats,false,Team/Player/Game > Clutch,AccessSession.query,5.8
+rotation,competition,batch,clutch_player_shooting_game_stats,false,Team/Player/Game > Clutch,AccessSession.query,5.8
+rotation,competition,batch,clutch_player_shooting_competition_stats,false,Team/Player/Game > Clutch,AccessSession.query,5.8
+rotation,competition,batch,rotation_analytics_quality,true,Data Center > Quality; Team/Player/Game > Rotation & Clutch,AccessSession.query (diagnostics=True),5.8
+shots,competition,batch,shot_events,false,Team/Player/Game > Shooting,AccessSession.query,5.4-5.7
+shots,competition,batch,shot_profile_game_stats,false,Team/Player/Game > Shooting,AccessSession.query,5.4-5.7
+shots,competition,batch,shot_profile_competition_stats,false,Team/Player/Game > Shooting,AccessSession.query,5.4-5.7
+shots,competition,batch,shot_analytics_quality,true,Data Center > Quality; Team/Player/Game > Shooting,AccessSession.query (diagnostics=True),5.4-5.7
+shots,competition,batch,shot_spatial_calibration,true,Data Center > Quality; Shooting > Spatial coverage; Data Center,AccessSession.query (diagnostics=True),5.4-5.7
+possession_profiles,competition,batch,possession_profile_events,false,Team/Game > Possessions,AccessSession.query,5.8
+possession_profiles,competition,batch,possession_profile_game_stats,false,Team/Game > Possessions,AccessSession.query,5.8
+possession_profiles,competition,batch,possession_profile_competition_stats,false,Team/Game > Possessions,AccessSession.query,5.8
+possession_profiles,competition,batch,possession_profile_quality,true,Data Center > Quality; Team/Game > Possessions,AccessSession.query (diagnostics=True),5.8
+oncourt,competition,batch,oncourt_player_game_stats,false,Player/Team > On-court rates,AccessSession.query,5.8
+oncourt,competition,batch,oncourt_player_competition_stats,false,Player/Team > On-court rates,AccessSession.query,5.8
+oncourt,competition,batch,oncourt_analytics_quality,true,Data Center > Quality; Player/Team > On-court rates,AccessSession.query (diagnostics=True),5.8
+playmaking,competition,batch,playmaking_game_stats,false,Team/Player/Game > Playmaking,AccessSession.query,5.8
+playmaking,competition,batch,playmaking_competition_stats,false,Team/Player/Game > Playmaking,AccessSession.query,5.8
+playmaking,competition,batch,assist_network_game_stats,false,Team/Player/Game > Playmaking,AccessSession.query,5.8
+playmaking,competition,batch,assist_network_competition_stats,false,Team/Player/Game > Playmaking,AccessSession.query,5.8
+playmaking,competition,batch,playmaking_events,false,Team/Player/Game > Playmaking,AccessSession.query,5.8
+playmaking,competition,batch,playmaking_analytics_quality,true,Data Center > Quality; Team/Player/Game > Playmaking,AccessSession.query (diagnostics=True),5.8
+game_flow,competition,batch,game_flow_summary,false,Game/Team > Game flow,AccessSession.query,5.4-5.7
+game_flow,competition,batch,game_flow_events,false,Game/Team > Game flow,AccessSession.query,5.4-5.7
+game_flow,competition,batch,game_flow_runs,false,Game/Team > Game flow,AccessSession.query,5.4-5.7
+game_flow,competition,batch,game_flow_time_windows,false,Game/Team > Game flow,AccessSession.query,5.4-5.7
+game_flow,competition,batch,game_flow_possession_windows,false,Game/Team > Game flow,AccessSession.query,5.4-5.7
+game_flow,competition,batch,game_flow_context_game_stats,false,Game/Team > Game flow,AccessSession.query,5.4-5.7
+game_flow,competition,batch,game_flow_timeouts,false,Game/Team > Game flow,AccessSession.query,5.4-5.7
+game_flow,competition,batch,game_flow_foul_exposure,false,Game/Team > Game flow,AccessSession.query,5.4-5.7
+game_flow,competition,batch,game_flow_context_competition_stats,false,Game/Team > Game flow,AccessSession.query,5.4-5.7
+game_flow,competition,batch,game_flow_timeout_competition_stats,false,Game/Team > Game flow,AccessSession.query,5.4-5.7
+game_flow,competition,batch,game_flow_foul_competition_stats,false,Game/Team > Game flow,AccessSession.query,5.4-5.7
+game_flow,competition,batch,game_flow_quality,true,Data Center > Quality; Game/Team > Game flow,AccessSession.query (diagnostics=True),5.4-5.7
+rapm,competition,selective,rapm_player_ratings,false,RAPM > Competition,AccessSession.query,5.10
+rapm,competition,selective,rapm_model_summary,false,RAPM > Competition,AccessSession.query,5.10
+rapm,competition,selective,rapm_alpha_cv,false,RAPM > Competition,AccessSession.query,5.10
+rapm,competition,selective,rapm_nested_cv,false,RAPM > Competition,AccessSession.query,5.10
+rapm,competition,selective,rapm_possession_sample,false,RAPM > Competition,AccessSession.query,5.10
+rapm,competition,selective,rapm_quality,true,Data Center > Quality; RAPM > Competition,AccessSession.query (diagnostics=True),5.10
+scouting,competition,batch,scouting_player_profiles,false,Scouting > Profiles & Percentiles,AccessSession.query,5.9
+scouting,competition,batch,scouting_player_percentiles,false,Scouting > Profiles & Percentiles,AccessSession.query,5.9
+scouting,competition,batch,scouting_shooting_benchmarks,false,Scouting > Profiles & Percentiles,AccessSession.query,5.9
+schedule_strength,competition,batch,strength_team_ratings,false,Competition/Team/Player > Schedule strength,AccessSession.query,5.4-5.6
+schedule_strength,competition,batch,strength_game_context,false,Competition/Team/Player > Schedule strength,AccessSession.query,5.4-5.6
+schedule_strength,competition,batch,strength_player_adjustments,false,Competition/Team/Player > Schedule strength,AccessSession.query,5.4-5.6
+rapm_inventory,dataset,selective,rapm_inventory,false,Data Center > RAPM eligibility,"Inventory artifact; explicit read adapter, no recompute on open",5.10-5.11
+rapm_multi_extract,cohort,selective,cohort_coverage,false,RAPM > Sample coverage,Registered run coverage; no raw sample scan by default,5.10
+rapm_multi_extract,cohort,selective,game_quality,true,RAPM > Sample coverage,Registered run coverage; no raw sample scan by default,5.10
+rapm_multi_extract,cohort,selective,player_names,false,RAPM > Sample coverage,Registered run coverage; no raw sample scan by default,5.10
+rapm_multi_extract,cohort,selective,{competition_id}.parquet,false,RAPM > Sample coverage,Registered run coverage; no raw sample scan by default,5.10
+rapm_multi_fit,cohort,selective,temporal_alpha_validation,false,RAPM > Temporal validation,Registered run; verified metadata/table adapter required,5.10
+rapm_multi_fit,cohort,selective,temporal_test_metrics,false,RAPM > Temporal validation,Registered run; verified metadata/table adapter required,5.10
+rapm_multi_fit,cohort,selective,temporal_player_ratings,false,RAPM > Temporal validation,Registered run; verified metadata/table adapter required,5.10
+rapm_multi_fit,cohort,selective,temporal_game_predictions,false,RAPM > Temporal validation,Registered run; verified metadata/table adapter required,5.10
+rapm_final,cohort,selective,holdout_common_sample_diagnostics,false,RAPM > Multi-competition,Registered run; verified metadata/table adapter required,5.10
+rapm_final,cohort,selective,validation_learning_curve,false,RAPM > Multi-competition,Registered run; verified metadata/table adapter required,5.10
+rapm_final,cohort,selective,final_player_ratings,false,RAPM > Multi-competition,Registered run; verified metadata/table adapter required,5.10
+rapm_final,cohort,selective,final_model_summary,false,RAPM > Multi-competition,Registered run; verified metadata/table adapter required,5.10
+player_similarity,player_query,on_demand,similar_players,false,Scouting > Similarity,SearchSession.similarity (on demand),5.9
+player_similarity,player_query,on_demand,similarity_feature_details,false,Scouting > Similarity,SearchSession.similarity (on demand),5.9
+scouting_profile,player_query,on_demand,scouting_profile.json,false,Player > Scouting profile,SearchSession.scouting; UI renderer (legacy export not required),5.9
+scouting_profile,player_query,on_demand,radar_percentiles.csv,false,Player > Scouting profile,SearchSession.scouting; UI renderer (legacy export not required),5.9
+scouting_profile,player_query,on_demand,role_radar.svg,false,Player > Scouting profile,SearchSession.scouting; UI renderer (legacy export not required),5.9
+scouting_profile,player_query,on_demand,production_radar.svg,false,Player > Scouting profile,SearchSession.scouting; UI renderer (legacy export not required),5.9
+scouting_profile,player_query,on_demand,scouting_profile.html,false,Player > Scouting profile,SearchSession.scouting; UI renderer (legacy export not required),5.9

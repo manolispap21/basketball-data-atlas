@@ -1,0 +1,14 @@
+# Runtime versions verified on Windows with Python 3.11.9 (v1 release candidate).
+# Keep numerical dependencies explicit: they are part of analytics fingerprints.
+sportsdataverse==0.2.0b1
+numpy==2.4.6
+pandas==3.1.2
+pyarrow==26.0.1
+duckdb==2.0.1
+scipy==1.17.1
+scikit-learn==1.9.1
+# Used by the optional materialization benchmark and its tests.
+psutil==7.2.2
+
+# Required for live FIBA game-page collection.
+curl_cffi==0.17.0

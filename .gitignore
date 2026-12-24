@@ -1,0 +1,41 @@
+# PyCharm
+.idea/
+
+# Virtual environments
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Data
+data/
+
+# Generated outputs
+logs/
+reports/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Credentials
+.env
+
+# Local recovery plans (source data and request diagnostics)
+/scripts/recovery/plans/
+
+# Local build / development artifacts
+.env.*
+!.env.example
+*.egg-info/
+build/
+dist/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Generated synthetic demo data
+/demo_data/

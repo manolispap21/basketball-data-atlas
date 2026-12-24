@@ -1,0 +1,18 @@
+# Part 5.10B — Multi-competition RAPM
+
+## Scope
+
+`/rapm` includes a separate Multi-competition RAPM section. Select a registered cohort (gender, age, type, discipline, official), published training window (default: validation-selected primary), effect, minimum model games, minimum unweighted possessions **per role**, component and Top N. Component -1 selects the largest component (lowest ID on equal size). Component IDs are zero-based in the multi-competition model; they are window-specific. An optional exact player ID overrides the component selector and displays that player's rank within their own qualifying component, regardless of Top N. Missing player/role estimates are not zeros. Names are exact-ID catalog labels, not team assignments or verified biography. The results grid filters only the displayed Top N; rank and thresholds apply to the entire selected component first.
+
+## Data and method
+
+- Read the registered `materialized/catalog/multi_rapm_index.json` under the dashboard QueryService/AccessSession gate and writer lock; no unregistered folder discovery. The cohort choice is metadata only. Window choices are read from the pinned final model summary CSV. Full publication verification occurs on Load.
+- Reuse the existing `analytics.materialization.multi_rapm.verify` contract (manifest chain, registered CSV hashes, row counts, metadata); do not read possession fact Parquets, refit, or write new analytics. The snapshot cutoff is exclusive. No claim of source freshness or independently rechecking sample fact bytes is made.
+- Validate model counts and role exposures, window/alpha/cutoff, connected components, selected window, bootstrap repetitions, weighted/effective sample sizes, and off + def = net. Offensive and defensive coefficients are in points per 100 modeled possessions, positive defense is beneficial. The final publication provides RAPM, not multi-competition APM. Do not mix windows, cohorts or disconnected components in a ranking.
+- ALL: full eligible history; 4Y: four-year window; 4Y_DECAY: four-year window with 365.25-day half-life. The primary may be another available window (1Y or 2Y). Final refits are retrospective through the publication cutoff; they are not historical as-of-tournament estimates or predictions. Effective weighted possessions are Kish effective sample size for the model's training weights, not a player confidence interval.
+- Bounded reads: at most 100,000 manifest-declared rows per CSV, 64 MiB total registered CSV bytes per cohort, 64 MiB per manifest, 1 MiB for summary used in window selector, at most 200 displayed ratings. The verifier reads the registered summary/experiment/final CSV bundle for a single cohort, not all cohorts or source facts. No cross-request caching. Limit violations are explicit. Existing engine files remain unchanged.
+- Bootstrap intervals, holdout/learning-curve diagnostics and individual integrated impact profiles are deferred to 5.10C/D. No claim that sample thresholds imply statistical certainty.
+
+## Local verification
+
+Run `python -m unittest discover -s tests -p "test_dashboard*.py"` and launch `python -m dashboard`. Visit `/rapm`, choose a cohort, switch to a published non-primary window, select a different effect, change minimum games/possessions, test component 0 and -1, test an exact player ID including an absent ID, and check metadata/cutoff. Try an unavailable index in a separate test dataset, not by modifying the production dataset. The synthetic tests exercise actual model refits and registry registration/verification, including corruption rejection. Real dataset and browser verification remain local.

@@ -1,0 +1,5 @@
+# Full installation: python -m pip install -r requirements-dashboard.txt
+-r requirements.txt
+dash==3.4.0
+dash-ag-grid==32.3.2
+plotly==7.2.0

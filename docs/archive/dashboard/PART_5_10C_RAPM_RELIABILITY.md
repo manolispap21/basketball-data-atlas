@@ -1,0 +1,15 @@
+# Part 5.10C — Model reliability, uncertainty & validation
+
+This read-only extension adds a **Model reliability & validation** disclosure to both RAPM results. The ratings table displays bootstrap bounds/support for the selected RAPM role and (single competition) leave-one-game-out (LOGO) maximum shift. Additional columns are available under Visible columns. APM has no published bootstrap intervals. No new packages, fits, reconstruction, fact scans or materialization are required.
+
+## Single competition
+
+Four tables are read under one existing verified access session and must share the publication receipt. The service validates role-specific support counts and bounds against the engine rules: at least `max(20, int(.8*reps))` valid game-cluster bootstrap draws; LOGO maximum absolute shift only when a valid fit exists. Intervals need not contain the full-sample estimate. Model-level diagnostics include design rank/deficiency, grid-boundary warning, pooled tuning CV and nested held-out-game CV RMSE for APM, RAPM, team ridge and intercept mean. Five fold memberships must partition the modeled games and possessions. RMSE is pooled from SSE and sample counts, not averaged across folds. Tuning and nested CV are distinct. All errors are in points per possession (PPP), not PP100.
+
+## Multiple competitions
+
+The existing bounded registered bundle verification (manifest chain, row counts, hashes, 100,000 rows per CSV and 64 MiB total) is retained. The final player estimates are read with role-specific bootstrap coverage and bounds. Only the validation-selected window has bootstraps; a role requires at least 90% valid draws for bounds. Coverage is a fraction in storage and a percentage in the UI. No multi-cohort LOGO estimates are published. Four diagnostic CSVs are projected: temporal alpha validation, temporal test metrics, common-sample holdout diagnostics, and exploratory validation learning curve. Frozen selection is checked against the engine's validation-only choices; holdout results do not select a model. Negative RAPM-minus-team RMSE favors RAPM; paired game bootstrap bounds refer to the difference in RMSE, not to player ratings. Holdout subsets overlap. Empty subsets and missing intervals stay null. Final refits include the earlier holdout period; their coefficients are not independently validated by those same games. Learning curves use alpha chosen on the same validation sample.
+
+## QA and limitations
+
+Diagnostic reads fail closed on invalid/missing required data; legacy basic service methods remain available for other callers. Limits from 5.10A/B are unchanged. No source freshness verification, future forecasts, causal claims or independent cross-cohort ranking. Tests cover engine parity, support thresholds, receipt consistency, fold integrity, frozen choices, empty samples and registered bundle integrity. All 4 single-competition query contracts checked against the supplied catalog audit (262 live schemas). UI integration requires Dash and AG Grid; actual local-data browser testing remains necessary. The presentation uses tables rather than a new uncertainty chart to keep the page compact.

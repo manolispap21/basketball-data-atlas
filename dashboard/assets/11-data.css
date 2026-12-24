@@ -1,0 +1,100 @@
+/* Data surfaces: metric strips, tables, AG Grid, chart panels, profiles, scoreline, lineups. */
+
+/* ---- Metrics: one joined strip instead of a wall of cards ---------------------------------- */
+.metrics, .competition-metrics, .team-profile-metrics { display: flex; flex-wrap: wrap; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin: 0; }
+.metric { flex: 1 1 180px; display: grid; gap: 3px; align-content: start; min-width: 0; padding: 14px 16px; background: var(--surface); }
+.metric-label { color: var(--muted); font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+.metric-value { font: 600 clamp(20px, 2.2vw, 26px)/1.15 var(--font-display); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.metric-detail { color: var(--subtle); font-size: 12px; overflow-wrap: anywhere; }
+.team-profile-metrics { margin-block: 4px; }
+.section-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---- Plain HTML tables ---------------------------------------------------------------------- */
+.competition-table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); scrollbar-width: thin; }
+.team-profile .competition-table-scroll, .player-profile .competition-table-scroll { margin-block: 8px; }
+.competition-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.competition-table th, .competition-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.competition-table th { position: sticky; top: 0; background: var(--surface-raised); color: var(--muted); font-size: 11.5px; font-weight: 650; letter-spacing: .03em; }
+.competition-table tbody tr:last-child td { border-bottom: 0; }
+.competition-table tbody tr:hover { background: var(--accent-soft); }
+.competition-table td:not(:first-child), .competition-table th:not(:first-child) { text-align: right; }
+.competition-table td:first-child, .competition-table th:first-child { font-weight: 600; }
+.competition-coverage { padding: 0 !important; min-width: 0; }
+.competition-coverage .competition-table-scroll { max-height: 480px; overflow: auto; border: 0; border-radius: 0; }
+
+/* ---- AG Grid (Community, alpine theme) ------------------------------------------------------ */
+.grid-panel { min-width: 0; display: grid; gap: 10px; }
+.grid-status { margin: 0; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.grid-method-note { margin: 0; font-size: 12px; }
+.bda-grid.ag-theme-alpine {
+  --ag-background-color: var(--surface); --ag-foreground-color: var(--text);
+  --ag-header-background-color: var(--surface-raised); --ag-header-foreground-color: var(--muted);
+  --ag-border-color: var(--border); --ag-secondary-border-color: var(--border);
+  --ag-row-border-color: var(--border);
+  --ag-odd-row-background-color: var(--surface-sunken);
+  --ag-row-hover-color: var(--accent-soft); --ag-selected-row-background-color: var(--accent-soft);
+  --ag-input-border-color: var(--border-strong); --ag-input-focus-border-color: var(--accent);
+  --ag-alpine-active-color: var(--accent); --ag-checkbox-checked-color: var(--accent);
+  --ag-control-panel-background-color: var(--surface); --ag-subheader-background-color: var(--surface-raised);
+  --ag-modal-overlay-background-color: transparent;
+  --ag-font-family: var(--font); --ag-font-size: 13px;
+  --ag-cell-horizontal-padding: 10px; --ag-row-height: 34px; --ag-header-height: 38px;
+  border-radius: var(--radius); overflow: hidden; }
+.bda-grid .ag-root-wrapper { border-color: var(--border); border-radius: var(--radius); }
+.bda-grid .ag-header-cell-label { font-size: 12px; font-weight: 650; }
+.bda-grid .ag-cell { font-variant-numeric: tabular-nums; }
+.bda-grid .ag-popup, .bda-grid .ag-menu, .ag-theme-alpine .ag-menu { color: var(--text); background: var(--surface); }
+.bda-grid .ag-tooltip { max-width: 320px; white-space: normal; overflow-wrap: anywhere; line-height: 1.45; color: var(--text); background: var(--surface-raised); border-color: var(--border-strong); }
+.bda-grid .ag-paging-panel { color: var(--muted); }
+.profile-grid-link { color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }
+.profile-grid-link:focus-visible { outline: 2px solid var(--focus); }
+.profile-interactive-table { min-width: 0; display: grid; gap: 8px; margin: 8px 0; }
+.profile-grid-columns { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 6px 0; color: var(--text); font-size: 13px; }
+.profile-grid-columns label { display: flex; align-items: center; gap: 5px; }
+.grid-choice { min-width: 0; }
+
+/* In-grid glossary (column definitions). */
+.grid-glossary { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0; background: var(--surface); }
+.grid-glossary p, .grid-glossary dl { font-size: 12.5px; }
+.grid-glossary p { color: var(--muted); margin: 10px 0; }
+.grid-glossary dl { display: grid; grid-template-columns: minmax(65px, 120px) minmax(0, 1fr); gap: 7px 12px; margin: 10px 0 0; }
+.grid-glossary dt { font-weight: 650; }
+.grid-glossary dd { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+
+/* ---- Output panels (chart / CSV below a grid) ------------------------------------------------ */
+.grid-output-panel { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); min-width: 0; display: grid; gap: 10px; }
+.grid-output-panel p { margin: 0; }
+.output-controls { padding: 0; border: 0; background: transparent; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.output-field { flex: 1 1 220px; min-width: 0; max-width: 380px; }
+.output-field label { display: block; margin-bottom: 5px; }
+
+/* ---- Charts ---------------------------------------------------------------------------------- */
+.js-plotly-plot, .dash-graph { min-width: 0; max-width: 100%; }
+.competition-comparisons, .team-visuals, .player-visuals { min-width: 0; display: grid; gap: 14px; }
+.competition-comparisons > .button { justify-self: start; }
+.comparison-charts { display: grid; gap: 16px; min-width: 0; }
+.comparison-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.team-visual-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.competition-controls { grid-template-columns: minmax(0, 360px) auto; justify-content: start; }
+.comparison-charts .dash-graph, .team-visuals .dash-graph, .player-visuals .dash-graph { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px; }
+
+/* ---- Game page --------------------------------------------------------------------------------- */
+.game-profile .game-scoreline { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 1rem; text-align: center; margin: .5rem 0 1rem; padding: 1.25rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.game-profile .game-score-side { display: flex; flex-direction: column; gap: .3rem; align-items: center; overflow-wrap: anywhere; font-weight: 600; }
+.game-profile .game-score-number { font: 600 clamp(2.25rem, 6vw, 3.5rem)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.game-profile .game-score-separator { font-size: 1.75rem; color: var(--subtle); }
+.game-profile .game-score-note { grid-column: 1 / -1; margin: 0; }
+.game-profile h3 { margin-top: 1.5rem; }
+.game-profile h4 { margin-top: 1rem; }
+.game-quality-receipt { overflow-wrap: anywhere; white-space: normal; font-size: 11px; }
+.game-quality details { margin-top: 1rem; }
+.game-quality summary { cursor: pointer; }
+
+/* ---- Lineups ----------------------------------------------------------------------------------- */
+.lineup-explorer > summary { font-weight: 650; }
+.lineup-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem; margin: .5rem 0; padding: 0; border: 0; background: transparent; }
+.lineup-controls > label { flex: 1 1 200px; min-width: 0; }
+.lineup-controls > label > input { width: 100%; }
+
+@media (max-width: 900px) { .comparison-controls, .team-visual-controls { grid-template-columns: 1fr; } }
+@media (max-width: 650px) { .competition-controls { grid-template-columns: 1fr; } .game-profile .game-scoreline { grid-template-columns: 1fr; gap: .5rem; } .game-profile .game-score-separator { display: none; } }

@@ -1,0 +1,13 @@
+# Part 5.9E — Schedule strength and scouting integration
+
+The existing `schedule_strength` publications are read under one verified AccessSession, using bounded complete reads (2,000 rows per table). No new model fits, writes or materialization. Scouting player identity labels use the published scouting profiles in the same session, with independent coverage; absent names fall back to IDs. Multi-team player-edition values are pooled, never duplicated per team or represented as a single-team value. The team profile has team and game context views, not a team-filtered player adjustment (the engine output lacks organisation-level player adjustments). Player profiles therefore display the pooled edition result. Competition and Scouting offer all three views; Game Center shows both sides of the selected game. All loading is explicit.
+
+## Semantics
+- Adjusted team ORtg/DRtg/NetRtg use ridge fits on box-estimated possessions. The scale is component-specific. Ineligible model estimates are blank even if the engine publishes a numeric full fit.
+- Team SoS is the average eligible opponent rating, using pair-excluded reference fits. Player SoS weights eligible opponent ratings by verified minutes. Reference components can differ across opponents. Never interpret these as universal cross-edition ratings.
+- TS/eFG expected percentages are opponent allowances excluding all games involving the focal team, shrunk toward a prior. Player comparisons use matched shooting denominators. Adjusted percentage = edition benchmark + matched observed minus expected (percentage points); TS added points uses the matched TS denominator. These are retrospective context measures, not individual projections, not adjustment of every metric.
+- Coverage, eligibility, components, matched denominators and game counts remain accessible in Visible columns. No partial rankings if the scope exceeds the row bound. Game context contains scheduled completed game-side rows, not necessarily verified played box scores.
+- No separate cross-edition strength ranking, no position-specific opponent allowance, no integration into the comparison/leaderboard metric selectors yet. Scouting integration is a separate edition-scoped panel with player profiles linked for single-team entries. Data freshness is not checked against current inputs.
+
+## QA
+Run `python -m unittest discover -s tests -p "test_dashboard*.py"`, then open Scouting, competition/team/player profiles and Game Center. Load all three views, inspect eligibility and coverage, verify player pooled scope and unavailable rows; compare adjusted team ratings only within a component. Run full suite and commit at milestone.

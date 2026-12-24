@@ -1,0 +1,11 @@
+# Part 5.8A — Lineup combinations
+
+Read-only explorer on competition, team and game detail pages; initially collapsed. Uses the existing verified QueryService and published `lineup_competition_stats`, `lineup_game_stats`, and `lineup_period_stats`. No new dependencies, engine changes or materialization.
+
+- Select 2, 3, 4 or 5 players; default 5. Exact canonical selection is optional (team catalog dropdown or comma-separated IDs). This matches the combination, not a five-man lineup that contains it. Other teammates are unrestricted.
+- `supported_full` default, `full`, `terminal` are separate possession attribution samples. Stint minutes and +/- are separate from possession ratings. Do not add overlapping combinations. Minimum minutes and both off/def possession counts are applied in the query before pagination; defaults 5 minutes/10 each for team and competition, zero for game. Initial ordering is common minutes; click NetRtg to rank efficiency. Nulls remain null. No rating fallback.
+- Game view can restrict to a period (5+ means overtime). Competition totals are published aggregates, not means of game ratings. Quality fields are retained; team known time is not individual combination coverage.
+- Community infinite grid, 50 rows per block, stable ties, numeric filters and selectable columns. Basic metrics are initially visible; additional counts and quality fields are opt-in. Names are catalog metadata resolved by exact IDs, not sortable. Reload after publication updates; receipt checked per block, previous loaded blocks may be stale. No broad scan or all rows in RAM in the dashboard.
+- Not included yet: player-containing-any-combination search, cross-game W/L aggregation, lineup matchups, heatmaps and custom tactical states; later 5.8 steps. Exact combination filters do not require new materialization.
+
+Local QA: run dashboard tests, restart `python -m dashboard`, Ctrl+F5, open a competition/team/game and expand Lineup combinations. Compare all sizes and methods; sort NetRtg, raise sample minima, select exactly N players on a team page, navigate multiple pages, and select a game period. Test unavailable older competition. UI integration and actual dataset verification remain local.
